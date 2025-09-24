@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>APPROVAL NOTA || PTOS-M</title>
+    <link rel="stylesheet" href="./style/style.css" />
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <!-- Chart JS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+
+  <body>
+    <div class="">
+      <!-- MAIN CONTENT -->
+      <div class="flex-grow-1 p-3">
+        <!-- HEADER -->
+        <header class="data-header rounded">
+          <div class="card card-header rounded mb-4">
+            <h5 class="header-name my-3 mx-3 fs-4">APPROVAL NOTA</h5>
+            <div class="container-header">
+              <div class="row mx-3 mb-3">
+                <div class="akumulasi-data col-md-6">
+                  <div class="row mb-3">
+                    <div class="col-12">
+                      <div class="data-box jml-pendapatan">
+                        <h5 class="fw-bold data-name">JUMLAH PENDAPATAN</h5>
+                        <i class="bi bi-cash-coin me-2"></i>
+                        <span>Rp.125.000.000</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <div class="data-box jml-nota">
+                        <h5 class="fw-bold data-name">JUMLAH NOTA</h5>
+                        <i class="bi bi-receipt me-2"></i>
+                        <span>14 Nota</span>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="data-box jml-kapal">
+                        <h5 class="fw-bold data-name">JUMLAH KAPAL</h5>
+                        <i class="fas fa-ship me-2 my-3"></i>
+                        <span>14 Kapal</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="chart col-md-6">
+                  <div class="container-chart">
+                    <!-- Tab Chart -->
+                    <div class="tab-chart">
+                      <button
+                        class="tablinks-chart"
+                        onclick="openChart(event, 'LineChart')"
+                        id="defaultOpenChart"
+                      >
+                        Jumlah Pendapatan
+                      </button>
+                      <button
+                        class="tablinks-chart"
+                        onclick="openChart(event, 'PieChart')"
+                      >
+                        Detail Jasa
+                      </button>
+                    </div>
+
+                    <!-- Content Chart -->
+                    <div id="LineChart" class="tabcontent-chart">
+                      <div class="card line-chart">
+                        <div class="card-body line-body text-center">
+                          <canvas id="myLineChart" height="100"></canvas>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div id="PieChart" class="tabcontent-chart">
+                      <div class="card pie-chart">
+                        <div class="card-body pie-body text-center">
+                          <canvas id="myPieChart" height="100"></canvas>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- FILTER -->
+
+        <div class="filter-data rounded border p-4">
+          <h4 class="header-filter mb-3">Filter</h4>
+
+          <!-- Tab Filter -->
+          <div class="tab-filter mt-4">
+            <button
+              class="tablinks-filter"
+              onclick="openFilter(event, 'FilterTab')"
+              id="defaultOpenFilter"
+            >
+              Filter Data
+            </button>
+            <button
+              class="tablinks-filter"
+              onclick="openFilter(event, 'DownloadTab')"
+            >
+              Download Data
+            </button>
+          </div>
+
+          <!-- Content Filter -->
+          <div id="FilterTab" class="tabcontent-filter">
+            <form class="form-filter p-3">
+              <div class="row">
+                <!-- Status -->
+                <div class="col-sm-6 col-md-3 mb-3">
+                  <label for="status1" class="form-label">Status</label>
+                  <select id="status1" class="form-select">
+                    <option>Semua Data</option>
+                    <option>Nota Lunas</option>
+                    <option>Nota Belum Lunas</option>
+                    <option>Batal Nota</option>
+                  </select>
+                </div>
+                <!-- Start Date -->
+                <div class="col-sm-6 col-md-3 mb-3">
+                  <label for="start-date" class="form-label">Start Date</label>
+                  <input type="date" id="start-date" class="form-control" />
+                </div>
+                <!-- End Date -->
+                <div class="col-sm-6 col-md-3 mb-3">
+                  <label for="end-date" class="form-label">End Date</label>
+                  <input type="date" id="end-date" class="form-control" />
+                </div>
+                <!-- Tertagih -->
+                <div class="col-sm-6 col-md-3 mb-3">
+                  <label for="tertagih" class="form-label">Tertagih</label>
+                  <input type="text" id="tertagih" class="form-control" />
+                </div>
+                <!-- Buttons -->
+                <div class="col-sm-6 col-md-2 mb-3">
+                  <button type="submit" class="btn btn-primary w-100">
+                    Filter
+                  </button>
+                </div>
+                <div class="col-sm-6 col-md-2 mb-3">
+                  <button type="reset" class="btn btn-danger w-100">
+                    Reset
+                  </button>
+                </div>
+                <div class="col-sm-6 col-md-2 mb-3">
+                  <button
+                    type="button"
+                    class="btn btn-success w-100"
+                    data-bs-toggle="modal"
+                    data-bs-target="#exportModal"
+                  >
+                    Export Data
+                  </button>
+
+                  <!-- Modal -->
+                  <div
+                    class="modal fade"
+                    id="exportModal"
+                    tabindex="-1"
+                    aria-labelledby="exportModalLabel"
+                    aria-hidden="true"
+                  >
+                    <div class="modal-dialog modal-dialog-centered">
+                      <div class="modal-content border-success">
+                        <div class="modal-header">
+                          <h1 class="modal-title fs-5" id="exportModalLabel">
+                            Berhasil!
+                          </h1>
+                          <button
+                            type="button"
+                            class="btn-close btn-close-white"
+                            data-bs-dismiss="modal"
+                            aria-label="Close"
+                          ></button>
+                        </div>
+                        <div class="modal-body text-center">
+                          <i
+                            class="bi bi-check-circle-fill text-success mb-3"
+                            style="font-size: 4rem"
+                          ></i>
+                          <p class="fs-5 mb-0">Data berhasil Disimpan.</p>
+                        </div>
+                        <div class="modal-footer">
+                          <button
+                            type="button"
+                            class="btn btn-confirm"
+                            data-bs-dismiss="modal"
+                          >
+                            Oke
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!--  -->
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <div id="DownloadTab" class="tabcontent-filter">
+            <div class="card card-download mt-3 shadow border-0 transition">
+              <div
+                class="card-body d-flex justify-content-between align-items-center"
+              >
+                <!-- KONTEN KIRI -->
+                <div class="content flex-grow-1 pe-3">
+                  <a
+                    href="https://www.google.com"
+                    class="link-data fs-5 fw-semibold text-decoration-none text-primary"
+                    target="_blank"
+                  >
+                    <i class="bi bi-link-45deg me-1"></i>www.google.com
+                  </a>
+                  <p class="link text-muted mb-2">www.google.com</p>
+
+                  <p class="nm-pemohon fw-bold mb-1">
+                    <i class="bi bi-person-fill me-2 text-secondary"></i>Nama
+                    Pemohon:
+                    <span class="fw-normal">Ryan Hasbie</span>
+                  </p>
+                  <p class="tgl-permohonan fw-bold mb-1">
+                    <i class="bi bi-calendar-event me-2 text-secondary"></i
+                    >Tanggal Permohonan:
+                    <span class="fw-normal">07 Juli 2025, 08:39:26 PM</span>
+                  </p>
+                  <p class="tgl-selesai fw-bold mb-3">
+                    <i class="bi bi-clock-history me-2 text-secondary"></i
+                    >Selesai:
+                    <span class="fw-normal">07 Juli 2025, 08:39:26 PM</span>
+                  </p>
+
+                  <a
+                    href="file-download.pdf"
+                    class="btn btn-outline-primary"
+                    download
+                  >
+                    <i class="bi bi-download me-2"></i>Download Data
+                  </a>
+                </div>
+
+                <!-- LOGO EXCEL KANAN -->
+                <div class="logo-excel ms-3">
+                  <img src="./img/excel-logo.png" alt="Excel Logo" />
+                </div>
+              </div>
+            </div>
+          </div>
+          <!--  -->
+
+          <!--  -->
+        </div>
+
+        <!-- DATA TABEL -->
+        <div class="table-data mt-3">
+          <div
+            class="d-flex justify-content-between align-items-center flex-wrap mb-3"
+          >
+            <!-- Jumlah Data -->
+            <div class="amount-data d-flex align-items-center gap-2">
+              <label for="rowsPerPageSelect" class="form-label mb-0"
+                >Tampilkan:</label
+              >
+              <select id="rowsPerPageSelect" class="form-select w-auto">
+                <option value="10" selected>10</option>
+                <option value="15">15</option>
+                <option value="20">20</option>
+                <option value="25">25</option>
+                <option value="100">Semua Data</option>
+              </select>
+            </div>
+
+            <!-- Search -->
+            <div class="search-box mt-2 mt-md-0">
+              <input
+                type="text"
+                id="searchInput"
+                class="form-control cari-nota"
+                placeholder="Ketik untuk mencari..."
+              />
+            </div>
+          </div>
+
+          <table id="dataTable" class="table data table-bordered table-hover">
+            <thead class="header-table">
+              <tr class="detail-header text-center fw-bold">
+                <th class="header-kegiatan">Kegiatan</th>
+                <th class="header-pranota">No Pranota</th>
+                <th class="header-kapal">Kapal</th>
+                <th class="header-nbrnota">No Nota</th>
+                <th class="header-nominal">Nominal</th>
+                <th class="header-status">Status Nota</th>
+                <th class="header-action">Action</th>
+              </tr>
+            </thead>
+            <tbody class="table-group-divider" id="tableBody">
+              <tr>
+                <td class="kegiatan fw-semibold">BONGKAR</td>
+                <td class="pranota">
+                  <span class="no-pranota fw-semibold">RS616007870625</span>
+                  <h6 class="tgl-approve1 fw-normal">Tgl Approve 1:</h6>
+                  <span>26 Januari 2025</span>
+                  <h6 class="tgl-approve2 fw-normal my-2">Tgl Approve 2:</h6>
+                  <span>27 Januari 2025</span>
+                </td>
+                <td class="kapal">
+                  <span class="nm-kapal fw-semibold">KALTIM FT 36 01</span>
+                  <h6 class="pkk-kapal fw-normal">PKK: TLV060000011</h6>
+                  <h6 class="pbm fw-normal">PBM: TRIELANG INDO MARITIM, PT</h6>
+                  <h6 class="tertagih fw-normal my-2">
+                    Tertagih: TRIELANG INDO MARITIM, PT
+                  </h6>
+                </td>
+                <td class="no-nota fw-semibold">
+                  <span class="kd-nota fw-semibold">7500032488/2025-4000</span>
+                  <h6 class="periode-nota fw-normal">Periode: Januari 2025</h6>
+                </td>
+                <td class="nominal fw-semibold">IDR 7,735,007.00</td>
+                <td class="status-nota">
+                  <button type="submit" class="btn btn-danger sts-nota w-100">
+                    BELUM LUNAS
+                  </button>
+                </td>
+                <td class="action text-center">
+                  <div class="action-btn">
+                    <div class="cetak-nota">
+                      <a
+                        href="cetak-nota.html"
+                        class="btn btn-success btn-nota mb-2"
+                        target="_blank"
+                        data-bs-toggle="tooltip"
+                        title="Cetak Nota"
+                      >
+                        <i class="bi bi-printer me-2"></i> Nota
+                      </a>
+                    </div>
+                    <div class="cetak-pranota">
+                      <a
+                        href="cetak-pranota.html"
+                        class="btn btn-pranota"
+                        target="_blank"
+                        data-bs-toggle="tooltip"
+                        title="Cetak Pranota"
+                      >
+                        <i class="bi bi-printer me-2"></i> Pranota
+                      </a>
+                    </div>
+                    <div class="detail-data my-2">
+                      <a
+                        href="detail-data.html"
+                        class="btn btn-warning btn-detail"
+                        data-bs-toggle="tooltip"
+                        title="Detail Data"
+                      >
+                        <i class="bi bi-eye me-2"></i> Detail Data
+                      </a>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="kegiatan fw-semibold">MUAT</td>
+                <td class="pranota">
+                  <span class="no-pranota fw-semibold">RS616007870625</span>
+                  <h6 class="tgl-approve1 fw-normal">Tgl Approve 1:</h6>
+                  <span>26 Januari 2025</span>
+                  <h6 class="tgl-approve2 fw-normal my-2">Tgl Approve 2:</h6>
+                  <span>27 Januari 2025</span>
+                </td>
+                <td class="kapal">
+                  <span class="nm-kapal fw-semibold">KALTIM FT 36 02</span>
+                  <h6 class="pkk-kapal fw-normal">PKK: TLV060000012</h6>
+                  <h6 class="pbm fw-normal">PBM: TRIELANG INDO NEGERI, PT</h6>
+                  <h6 class="tertagih fw-normal my-2">
+                    Tertagih: TRIELANG INDO NEGERI, PT
+                  </h6>
+                </td>
+                <td class="no-nota fw-semibold">
+                  <span class="kd-nota fw-semibold">7500032488/2025-4000</span>
+                  <h6 class="periode-nota fw-normal">Periode: Januari 2025</h6>
+                </td>
+                <td class="nominal fw-semibold">IDR 7,735,007.00</td>
+                <td class="status-nota">
+                  <button type="submit" class="btn btn-success sts-nota w-100">
+                    LUNAS
+                  </button>
+                </td>
+                <td class="action text-center">
+                  <div class="print-btn">
+                    <div
+                      class="cetak-nota d-flex flex-column justify-content-center align-items-center gap-2"
+                    >
+                      <a
+                        href="cetak-nota.html"
+                        class="btn btn-success btn-nota mb-2"
+                        target="_blank"
+                        data-bs-toggle="tooltip"
+                        title="Cetak Nota"
+                      >
+                        <i class="bi bi-printer me-2"></i> Nota
+                      </a>
+                    </div>
+                    <div class="cetak-pranota">
+                      <a
+                        href="cetak-pranota.html"
+                        class="btn btn-pranota"
+                        target="_blank"
+                        data-bs-toggle="tooltip"
+                        title="Cetak Pranota"
+                      >
+                        <i class="bi bi-printer me-2"></i> Pranota
+                      </a>
+                    </div>
+                    <div class="detail-data my-2">
+                      <a
+                        href="detail-data.html"
+                        class="btn btn-warning btn-detail"
+                        data-bs-toggle="tooltip"
+                        title="Detail Data"
+                      >
+                        <i class="bi bi-eye me-2"></i> Detail Data
+                      </a>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <!-- Pagination -->
+          <nav>
+            <ul class="pagination justify-content-end" id="pagination"></ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <script src="./index.js"></script>
+    <!-- Bootstrap CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
